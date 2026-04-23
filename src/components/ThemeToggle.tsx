@@ -11,7 +11,7 @@ export const ThemeToggle = () => {
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
       title="Toggle theme"
     >
-      {theme === 'light' ? '🌙' : '☀️'}
+      {theme === 'light' ? 'DM' : 'LM'}
     </button>
   )
 }

@@ -5,9 +5,9 @@ type StatusBadgeProps = {
 }
 
 const statusStyleMap: Record<InvoiceStatus, string> = {
-  draft: 'bg-slate-500/16 text-slate-700 dark:text-slate-200',
-  pending: 'bg-amber-400/16 text-amber-700 dark:text-amber-300',
-  paid: 'bg-emerald-400/16 text-emerald-700 dark:text-emerald-300',
+  draft: 'bg-slate-500/16 text-slate-700',
+  pending: 'bg-amber-400/16 text-amber-700',
+  paid: 'bg-emerald-400/16 text-emerald-700',
 }
 
 export const StatusBadge = ({ status }: StatusBadgeProps) => {
