@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useMemo, useState, type PropsWithChildren } from 'react'
 import { getFromStorage, saveToStorage, STORAGE_KEYS } from '../utils/storage'
 

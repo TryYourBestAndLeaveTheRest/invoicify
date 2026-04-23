@@ -121,11 +121,15 @@ export const InvoiceForm = ({ mode, initialInvoice, onCancel, onSubmit }: Invoic
       })),
     }
 
-    const nextErrors = validateInvoiceForm(nextValues)
-    setErrors(nextErrors)
+    if (status !== 'draft') {
+      const nextErrors = validateInvoiceForm(nextValues)
+      setErrors(nextErrors)
 
-    if (hasFormErrors(nextErrors)) {
-      return
+      if (hasFormErrors(nextErrors)) {
+        return
+      }
+    } else {
+      setErrors({})
     }
 
     const invoice: Invoice = {
@@ -253,8 +257,12 @@ export const InvoiceForm = ({ mode, initialInvoice, onCancel, onSubmit }: Invoic
       <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--line)] pt-5">
         <button type="button" onClick={onCancel} className="rounded-full bg-[var(--surface)] px-4 py-2 text-sm font-bold text-[var(--text-secondary)] transition hover:bg-[var(--surface-hover)]">Discard</button>
         <button type="button" onClick={() => submit('draft')} className="rounded-full bg-slate-800 px-4 py-2 text-sm font-bold text-white transition hover:bg-slate-700">Save as Draft</button>
-        <button type="button" onClick={() => submit(mode === 'edit' ? values.status : 'pending')} className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--accent-strong)]">
-          {mode === 'create' ? 'Save & Send' : 'Save Changes'}
+        <button
+          type="button"
+          onClick={() => submit(mode === 'edit' && values.status !== 'draft' ? values.status : 'pending')}
+          className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-bold text-white transition hover:bg-[var(--accent-strong)]"
+        >
+          {mode === 'create' || values.status === 'draft' ? 'Save & Send' : 'Save Changes'}
         </button>
       </footer>
     </form>

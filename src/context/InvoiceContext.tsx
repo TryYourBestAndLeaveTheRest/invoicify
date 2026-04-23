@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useMemo, useReducer, type PropsWithChildren } from 'react'
 import { initialInvoices } from '../data/mockInvoices'
 import type { Invoice, InvoiceStatus } from '../types/invoice'
@@ -109,20 +110,17 @@ export const InvoiceProvider = ({ children }: PropsWithChildren) => {
 
   const getInvoiceById = (id: string) => invoices.find((invoice) => invoice.id === id)
 
-  const value = useMemo<InvoiceContextValue>(
-    () => ({
-      invoices,
-      filteredInvoices,
-      filter,
-      setFilter,
-      createInvoice,
-      updateInvoice,
-      deleteInvoice,
-      markInvoiceAsPaid,
-      getInvoiceById,
-    }),
-    [filter, filteredInvoices, invoices],
-  )
+  const value: InvoiceContextValue = {
+    invoices,
+    filteredInvoices,
+    filter,
+    setFilter,
+    createInvoice,
+    updateInvoice,
+    deleteInvoice,
+    markInvoiceAsPaid,
+    getInvoiceById,
+  }
 
   return <InvoiceContext.Provider value={value}>{children}</InvoiceContext.Provider>
 }
