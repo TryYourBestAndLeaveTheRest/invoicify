@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+
+/* Make the app have a blue feel*/
+
+@theme  {
+
+  /* add light theme variables here. */
+}
+
+@media (prefers-color-scheme: dark) {
+  /* add dark theme variables here */
+}
