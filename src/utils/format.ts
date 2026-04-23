@@ -5,7 +5,7 @@ export const formatCurrency = (amount: number): string => {
     minimumFractionDigits: 2,
   }).format(amount)
 }
-
+ 
 export const formatDate = (dateString: string): string => {
   const date = new Date(dateString)
 
