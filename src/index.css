@@ -1,12 +1,72 @@
 @import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@600;700&display=swap');
 
 /* Make the app have a blue feel*/
 
-@theme  {
-
-  /* add light theme variables here. */
+@theme {
+  --font-sans: 'Manrope', 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  /* add dark theme variables here */
+:root {
+  --surface: #f2f6ff;
+  --surface-hover: #e9f0ff;
+  --panel: #ffffff;
+  --panel-soft: #f8faff;
+  --line: #d8e2ff;
+  --text-primary: #0f1b3d;
+  --text-secondary: #2b3962;
+  --text-muted: #6f7ea8;
+  --accent: #3563e9;
+  --accent-soft: #89a4ef;
+  --accent-strong: #1f49c8;
+  --shadow: 0 18px 34px rgba(28, 54, 126, 0.12);
+}
+
+html[data-theme='dark'] {
+  --surface: #0d152a;
+  --surface-hover: #14213e;
+  --panel: #182446;
+  --panel-soft: #1d2b51;
+  --line: #32467f;
+  --text-primary: #f1f4ff;
+  --text-secondary: #d4dcff;
+  --text-muted: #9fafdf;
+  --accent: #7ba2ff;
+  --accent-soft: #9db9ff;
+  --accent-strong: #5f89ef;
+  --shadow: 0 20px 45px rgba(1, 4, 16, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(53, 99, 233, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(123, 162, 255, 0.18), transparent 42%),
+    var(--surface);
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
 }
